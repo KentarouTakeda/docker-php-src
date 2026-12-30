@@ -25,7 +25,6 @@ RUN apt update \
     libicu-dev \
     libjpeg-dev \
     libkrb5-dev \
-    libmysqlclient-dev \
     libonig-dev \
     libpng-dev \
     libpq-dev \
