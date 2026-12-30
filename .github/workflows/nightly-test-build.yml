@@ -7,6 +7,13 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        branch:
+          - PHP-8.5
+          - PHP-8.6
+          - master
     steps:
       - uses: actions/checkout@v7
         with:
@@ -19,7 +26,7 @@ jobs:
           cache-to: type=gha,mode=max
 
       - run: docker compose up -d --quiet-pull
-      - run: docker compose exec build git clone --quiet --depth=1 https://github.com/php/php-src.git .
+      - run: docker compose exec build git clone --quiet --depth=1 --branch=${{ matrix.branch }} https://github.com/php/php-src.git .
       - run: docker compose exec build ./buildconf
 
       - run:
